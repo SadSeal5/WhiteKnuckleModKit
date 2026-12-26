@@ -4,7 +4,7 @@
 
 - **WKModKit.Loader** — BepInEx 5.4.23 üzerinde çalışan, `BepInEx\wkmods\` klasöründeki modları keşfedip yükleyen loader.
 - **WKModKit.Api** — Modların derlendiği bağımlılıksız API (arayüzler + config + Harmony fabrikası).
-- **WKModKit.Sandbox** — God mode, sonsuz stamina, uçuş, noclip, zaman ölçeği, eşya/düşman spawner, ışınlanma noktaları; hepsi oyun içi menüden (F6).
+- **WKModKit.Sandbox** — God mode, sonsuz stamina, uçuş, noclip, zaman ölçeği, eşya/düşman spawner, ışınlanma noktaları; sarı-siyah modern oyun içi menü (`F6`) ve varsayılan kapalı durum HUD'u (`F11`).
 
 > ⚠️ Hile içeriğidir; tek oyunculu bir oyunda kendi kopyan üzerinde kullanım içindir. Hileli koşularda oyunun istatistik/ödül kayıtları etkilenebilir.
 
@@ -68,20 +68,23 @@ Kurulum betiği: önce çözümü derler (`-p:GameDir` ile), sonra BepInEx'i oyu
 
 | Tuş (varsayılan) | İşlev |
 |---|---|
-| **F6** | Sandbox menüsünü aç/kapat |
+| **F6** | Sandbox menüsünü aç/kapat (sarı-siyah modern arayüz) |
 | **F7** | God mode aç/kapat |
 | **F8** | Sonsuz stamina aç/kapat |
 | **F9** | Uçuş (fly) aç/kapat |
 | **F10** | Noclip aç/kapat |
+| **F11** | Sol alt durum panelini (overlay HUD) aç/kapat (varsayılan **kapalı**) |
+
+> F1–F5 oyun içi geliştirici araçlarıyla çakışmamak için WKModKit kısayolları **F6–F11** aralığına yerleştirilmiştir.
 
 Menü sekmeleri:
-- **Oyuncu** — god mode, sonsuz stamina/mermi/şarj, düşüş hasarı kapama, her yere tutunma, uçuş, noclip, no-target, ölümcül zemin (death goo) kapama, hız çarpanı, zaman ölçeği, iyileş/dirilt/öldür düğmeleri.
-- **Eşyalar** — oyun asset veritabanındaki tüm eşyaları arar; çantaya ver / ele ver / öne at.
-- **Düşmanlar** — tüm denizen (canavar) prefab'larını listeler; önüne/altına çağır, tümünü öldür.
-- **Dünya** — koşu tohumu (seed), 4 slotlu ışınlanma noktası kaydet/yükle. Slotlar mutlak dünya koordinatı saklar: yeni bir koşuda geçersiz kalabilirler (başka koşuda kaydedilen veya tohumu bilinmeyen eski kayıtlar ışınlanırken uyarı verir).
-- **Yardım** — kısayollar ve notlar.
+- **Oyuncu** — iki sütunlu kart düzeni ve `AÇIK`/`KAPALI` geçişleriyle god mode, sonsuz stamina/mermi/şarj, düşüş hasarı kapama, her yere tutunma, uçuş, noclip, no-target, ölümcül zemin (death goo) kapama; hızlı preset düğmeli hız çarpanı ve zaman ölçeği; iyileş, dirilt, **tümünü kapat** ve öldür düğmeleri.
+- **Eşyalar** — temizlenebilir arama kutusu ve eşleşme sayacıyla tüm eşyaları arar; çantaya / seçili ele / öne at.
+- **Düşmanlar** — tüm denizen prefab'larını listeler; önüne/altına çağır, tümünü öldür.
+- **Dünya** — koşu/dünya tohumu, oyun sürümü, canlı oyuncu koordinatı ve 4 slotlu ışınlanma noktaları (kayıtlı koordinat ve koşu tohumu uyuşma rozetiyle).
+- **Ayarlar** — sol alt durum paneli (`F11`), kapalı menüde geçici kısayol bildirimleri, pencere saydamlığı, pencere konumunu sıfırlama, kısayol tablosu ve notlar.
 
-Ayarlar `BepInEx\config\WKModKit.wkmodkit.sandbox.cfg` dosyasında saklanır (dosya adı `"WKModKit." + mod Id` kuralıyla üretilir) ve **ConfigurationManager (F1)** üzerinden de düzenlenebilir. Kısayollar config'den değiştirilebilir.
+Ayarlar `BepInEx\config\WKModKit.wkmodkit.sandbox.cfg` dosyasında saklanır (dosya adı `"WKModKit." + mod Id` kuralıyla üretilir) ve **ConfigurationManager (F1)** üzerinden de düzenlenebilir. Kısayollar config'den değiştirilebilir. Menüyü kapatınca sol alt durum paneli varsayılan olarak **gösterilmez**; yalnızca `F11` veya üst çubuktaki **HUD** düğmesiyle açıldığında görünür. Menü kapalıyken `F7–F11` tuşlarına basıldığında ekranın alt ortasında kısa süreli, kendiliğinden sönen bir sarı-siyah bildirim gösterilir.
 
 Nasıl çalışır (kısaca): menü/hotkey yalnızca config'e yazar; her karede `watchdog` config'teki istenen durumu oyuna uygular. Bool bayraklar oyun durumuyla karşılaştırılıp yalnız fark varsa yazılır; sayısal ayarlar (zaman ölçeği, hız çarpanı) oyuncu varken her karede yazılır — oyuncu yokken (ana menü/sahne geçişi) dokunulmaz — çünkü oyun bunları sahne yüklemesinde ve ölüm/yeniden doğuşta kendi kendine sıfırlar. ConfigurationManager'dan yapılan değişiklikler de aynı yoldan işler. Düşüş hasarı gibi "negatif" davranışlar tek bir Harmony prefix'i (`ENT_Player.FallingDamage`) ile atlanır.
 
@@ -265,7 +268,7 @@ WKModKit.sln
 Directory.Build.props        → ortak derleme ayarları (GameDir, GameDataDir, GameManagedDir, BepInExDistDir, LangVersion ve MSBuild ayarları; TargetFramework net472 csproj'ların kendisindedir)
 src/WKModKit.Api             → mod sözleşmeleri (Contracts.cs, Context.cs; ad alanı: WKModKit)
 src/WKModKit.Loader          → BepInEx plugin'i + mod keşfi + host + config uygulaması
-src/WKModKit.Sandbox         → sandbox modu (menü, hotkey, Harmony, spawn, teleport)
+src/WKModKit.Sandbox         → sandbox modu (sarı-siyah tema, menü, F11 HUD, hotkey, Harmony, spawn, teleport)
 installer/install.ps1        → derle + kur
 docs/review/                 → EGM review raporları (kalite denetim çıktıları)
 tools/                       → (git ignore) BepInEx & ConfigurationManager dağıtımları

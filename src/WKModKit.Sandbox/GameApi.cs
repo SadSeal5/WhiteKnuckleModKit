@@ -355,6 +355,31 @@ namespace WKModKit.Sandbox
 
         public bool HasTeleport(int slot) { return _teleports.ContainsKey(slot); }
 
+        /// <summary>Kayıtlı ışınlanma slotunun bilgisini döndürür; slot boşsa null döner.</summary>
+        public TeleportPoint GetTeleportInfo(int slot)
+        {
+            TeleportPoint t;
+            return _teleports.TryGetValue(slot, out t) ? t : null;
+        }
+
+        /// <summary>Slot tohumunun mevcut koşuyla uyuşup uyuşmadığını denetler (oyun dışında false döner).</summary>
+        public bool IsTeleportSeedStale(TeleportPoint t)
+        {
+            if (t == null) return false;
+            string currentSeed = GetRunStableSeed();
+            if (currentSeed == "-") return false;
+            return string.IsNullOrEmpty(t.Seed) || t.Seed != currentSeed;
+        }
+
+        /// <summary>Oyuncu varsa dünya koordinatını döndürür.</summary>
+        public bool TryGetPlayerPosition(out Vector3 pos)
+        {
+            var p = Player;
+            if (p == null) { pos = Vector3.zero; return false; }
+            pos = p.transform.position;
+            return true;
+        }
+
         /// <summary>Slot'u siler ve diske yazar. Slot yoksa veya disk yazma başarısızsa
         /// false döner (yazma hatasında uyarı loglanmıştır).</summary>
         public bool DeleteTeleport(int slot)

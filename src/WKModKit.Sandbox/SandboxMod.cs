@@ -13,7 +13,7 @@ namespace WKModKit.Sandbox
     public sealed class SandboxMod : IWKMod, IModUpdateReceiver
     {
         public const string ModId = "wkmodkit.sandbox";
-        public const string ModVersion = "1.0.0";
+        public const string ModVersion = "1.1.0";
 
         private IModContext _ctx;
         private Harmony _harmony;
@@ -26,7 +26,7 @@ namespace WKModKit.Sandbox
             Name = "WKModKit Sandbox",
             Version = ModVersion,
             Author = "WKModKit",
-            Description = "God mode, sonsuz stamina, uçuş, noclip, zaman ölçeği, eşya ve düşman spawner, ışınlanma noktaları — hepsi oyun içi menüden.",
+            Description = "God mode, sonsuz stamina, uçuş, noclip, zaman ölçeği, eşya ve düşman spawner, ışınlanma noktaları — sarı-siyah modern oyun içi menü.",
             LoadPriority = 1000,
         };
 
@@ -43,13 +43,13 @@ namespace WKModKit.Sandbox
 
             _api.LoadTeleportsFromDisk();
 
-            _ctx.LogInfo("[sandbox] WKModKit Sandbox yüklendi. Menü aç/kapat: F6 (varsayılan). Notlar: ayarlar BepInEx\\config\\WKModKit." + ModId + ".cfg dosyasında; ConfigurationManager kuruluysa F1 ile de düzenlenebilir.");
+            _ctx.LogInfo("[sandbox] WKModKit Sandbox v" + ModVersion + " yüklendi. Menü: F6 · Durum HUD'u: F11 (varsayılan kapalı). Ayarlar: BepInEx\\config\\WKModKit." + ModId + ".cfg (ConfigurationManager: F1).");
         }
 
         public void OnUnload()
         {
             // Yama geri alma ile oyun durumu sıfırlama birbirinden bağımsız olsun:
-            // ResetForExit hata fırlatsa bile Harmony yamaları geri alınır.
+            // ResetForExit hata fırlatsa bile Harmony yamaları ve tema dokuları temizlenir.
             try
             {
                 State.ResetForExit(_api);
@@ -65,6 +65,14 @@ namespace WKModKit.Sandbox
             catch (Exception e)
             {
                 _ctx.LogError("[sandbox] Kapanış sırasında Harmony geri alma hatası: " + e);
+            }
+            try
+            {
+                SandboxTheme.Dispose();
+            }
+            catch (Exception e)
+            {
+                _ctx.LogError("[sandbox] Kapanış sırasında tema temizleme hatası: " + e);
             }
             _ctx.LogInfo("[sandbox] Sandbox kapatıldı.");
         }

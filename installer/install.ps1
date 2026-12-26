@@ -70,7 +70,7 @@ if ($GameDir.Length -lt 3) {
 }
 $gameBepInEx = Join-Path $GameDir "BepInEx"
 
-Write-Host "== WKModKit kurulumu ==" -ForegroundColor Cyan
+Write-Host "== WKModKit kurulumu (v1.1.0) ==" -ForegroundColor Yellow
 Write-Host "Oyun       : $GameDir"
 Write-Host "Proje kökü : $root"
 
@@ -172,5 +172,7 @@ if ($partial) {
 }
 Write-Host "  - Oyunu Steam'den başlat. Konsol penceresi açılırsa BepInEx çalışıyor demektir."
 Write-Host "  - Oyun içinde: WKModKit günlükleri BepInEx\LogOutput.log dosyasındadır."
+Write-Host "  - Sandbox menü: F6 (sarı-siyah modern arayüz)."
+Write-Host "  - Durum HUD   : F11 (varsayılan kapalı)."
 Write-Host "  - Ayar menüsü : ConfigurationManager kuruluysa F1."
 Write-Host "  - Kaldırmak için: winhttp.dll, doorstop_config.ini, .doorstop_version, changelog.txt dosyalarını ve BepInEx\ klasörünü sil (başka hiçbir dosyaya dokunma)."

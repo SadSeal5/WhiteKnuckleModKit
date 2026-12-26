@@ -338,6 +338,7 @@ namespace WKModKit.Loader
                 try { if (_mods[i].Context != null) _mods[i].Context.Flush(); }
                 catch (Exception e) { Log.LogError($"[kapanış] '{_mods[i].Info.Name}' config yazma hatası: {e.Message}"); }
             }
+            AppDomain.CurrentDomain.AssemblyResolve -= OnAssemblyResolve;
             Log.LogInfo($"WKModKit kapatıldı ({_mods.Count} mod sonlandırıldı).");
             _mods.Clear();
         }
